@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MARADONER — Хочу в команду</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Caveat:wght@700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .apply-grid{ display:grid; grid-template-columns:1.1fr 0.9fr; gap:40px; align-items:start; }
+  @media (max-width:900px){ .apply-grid{grid-template-columns:1fr;} }
+  .apply-card{ background:#fff; border:1px solid var(--line); border-radius:18px; padding:30px; }
+  .apply-card h3{font-family:'Manrope',sans-serif; font-weight:800; font-size:19px; margin-bottom:6px;}
+  .apply-card p.sub{font-size:14px; color:#5a5a54; margin:0 0 20px;}
+  .form-field{margin-bottom:14px;}
+  .form-field label{display:block; font-family:'Manrope',sans-serif; font-size:12px; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:6px; color:#8a8a80;}
+  .form-field input, .form-field select{
+    width:100%; border:1px solid var(--line); color:var(--ink);
+    padding:12px 14px; border-radius:9px; font-family:'Inter',sans-serif; font-size:14px;
+  }
+  .form-note{ font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--orange-deep); margin-top:12px; display:none; }
+  .why-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:16px;}
+  .why-list li{display:flex; gap:14px;}
+  .why-mark{ width:30px;height:30px;border-radius:8px; background:var(--blue); color:var(--orange); display:flex; align-items:center; justify-content:center; font-family:'JetBrains Mono',monospace; font-weight:700; font-size:13px; flex-shrink:0;}
+  .why-list h4{font-family:'Manrope',sans-serif; font-weight:800; font-size:15px; margin:0 0 4px;}
+  .why-list p{margin:0; font-size:13.5px; color:#5a5a54; line-height:1.5;}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <a class="logo" href="index.html">
+      <div class="logo-badge"><span class="logo-m">M</span><span class="logo-spark">✦</span></div>
+      <div class="logo-text">MARADONER</div>
+    </a>
+    <div class="tabs">
+      <a class="tab-link" href="index.html">О нас</a>
+      <a class="tab-link" href="franchise.html">Франшиза</a>
+      <a class="tab-link active" href="team.html">Хочу в команду</a>
+    </div>
+    <a class="nav-cta" href="tel:+77000000000">+7 (700) 000-00-00</a>
+  </div>
+</div>
+
+<section class="hero" style="padding:70px 0 56px;">
+  <div class="wrap">
+    <div class="eyebrow hero-eyebrow">РАБОТА В MARADONER</div>
+    <h1 class="display">СНАЧАЛА ВИДЕО.<br>ПОТОМ ПРОВЕРКА.<br>ПОТОМ <span>СМЕНА</span>.</h1>
+    <p class="lede">Перед выходом на точку каждый сотрудник проходит короткий онлайн-курс: видео-уроки и тест по теории. Тест открывается только после полного просмотра урока.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap apply-grid">
+    <div class="apply-card">
+      <h3>Хочу устроиться на работу</h3>
+      <p class="sub">Заполните короткую анкету — после отправки откроется доступ к обучающему курсу.</p>
+      <form id="apply-form" onsubmit="return goToCourse(event)">
+        <div class="form-field"><label>Имя</label><input required type="text" placeholder="Как к вам обращаться"></div>
+        <div class="form-field"><label>Телефон</label><input required type="tel" placeholder="+7 (___) ___-__-__"></div>
+        <div class="form-field"><label>Город / точка</label>
+          <select>
+            <option>Актобе — Арбат</option>
+            <option>Актобе — Жанибек хана</option>
+            <option>Другой город</option>
+          </select>
+        </div>
+        <div class="form-field"><label>Желаемая должность</label>
+          <select>
+            <option>Повар / сборщик донера</option>
+            <option>Кассир</option>
+            <option>Управляющий точкой</option>
+          </select>
+        </div>
+        <button class="btn-orange" style="width:100%; padding:14px;" type="submit">Начать обучение →</button>
+        <div class="form-note" id="form-note">Анкета принята. Переходим к курсу...</div>
+      </form>
+    </div>
+
+    <div>
+      <ul class="why-list">
+        <li>
+          <div class="why-mark">1</div>
+          <div><h4>Видео-уроки</h4><p>Короткие ролики по стандартам приготовления, работе с кассой и сервису.</p></div>
+        </li>
+        <li>
+          <div class="why-mark">2</div>
+          <div><h4>Тест после каждого модуля</h4><p>Проверка теории — по типу Coursera. Пересдача доступна сразу.</p></div>
+        </li>
+        <li>
+          <div class="why-mark">3</div>
+          <div><h4>Последовательный доступ</h4><p>Следующий модуль открывается только после успешной сдачи текущего.</p></div>
+        </li>
+        <li>
+          <div class="why-mark">4</div>
+          <div><h4>Допуск к смене</h4><p>После финальной аттестации — сразу выход на точку с наставником.</p></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © MARADONER — демо-макет сайта. Все цифры условны.
+  <div class="foot-tools">
+    <a href="admin.html">Админ-панель (демо)</a>
+    <a href="whatsapp-bot.html">WhatsApp-бот (демо)</a>
+  </div>
+</footer>
+
+<script>
+  function goToCourse(e){
+    e.preventDefault();
+    document.getElementById('form-note').style.display = 'block';
+    setTimeout(()=>{ window.location.href = 'course.html'; }, 700);
+    return false;
+  }
+</script>
+
+</body>
+</html>

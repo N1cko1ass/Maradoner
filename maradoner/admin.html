@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MARADONER — Админ-панель</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  body{background:var(--paper-2);}
+  .admin-top{ background:var(--blue-night); border-bottom:3px solid var(--orange); padding:14px 0; }
+  .admin-top .wrap{ display:flex; align-items:center; justify-content:space-between; }
+  .admin-badge{ font-family:'JetBrains Mono',monospace; font-size:11px; color:rgba(255,255,255,0.6); }
+  .admin-tabs{ display:flex; gap:8px; margin:28px auto 22px; max-width:1180px; padding:0 24px; }
+  .admin-tab{
+    background:#fff; border:1px solid var(--line); color:#5a5a54;
+    font-family:'Manrope',sans-serif; font-weight:700; font-size:13.5px;
+    padding:11px 18px; border-radius:9px;
+  }
+  .admin-tab.active{background:var(--blue-night); color:#fff; border-color:var(--blue-night);}
+  .admin-panel{display:none;}
+  .admin-panel.active{display:block;}
+  .card{ background:#fff; border:1px solid var(--line); border-radius:14px; padding:24px; margin:0 24px 24px; max-width:1132px; }
+  table{width:100%; border-collapse:collapse; font-size:13.5px;}
+  th{ text-align:left; font-family:'Manrope',sans-serif; font-size:11.5px; text-transform:uppercase; letter-spacing:0.04em; color:#8a8a80; padding:10px 12px; border-bottom:1px solid var(--line);}
+  td{padding:12px; border-bottom:1px solid var(--line);}
+  tr:last-child td{border-bottom:none;}
+  .badge{ font-family:'JetBrains Mono',monospace; font-size:11.5px; padding:5px 10px; border-radius:6px; }
+  .badge.new{background:#fde8db; color:var(--orange-deep);}
+  .badge.progress{background:#e3ecff; color:var(--blue);}
+  .badge.done{background:#e9f4ec; color:#256b3c;}
+  .content-field{margin-bottom:18px;}
+  .content-field label{display:block; font-family:'Manrope',sans-serif; font-weight:700; font-size:13px; margin-bottom:6px;}
+  .content-field input, .content-field textarea{
+    width:100%; border:1px solid var(--line); border-radius:9px; padding:11px 13px; font-family:'Inter',sans-serif; font-size:14px;
+  }
+  .toast{
+    position:fixed; bottom:24px; right:24px; background:var(--blue-night); color:#fff;
+    padding:14px 20px; border-radius:10px; font-family:'Manrope',sans-serif; font-weight:700; font-size:13.5px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2); display:none;
+  }
+  .upload-drop{
+    border:2px dashed var(--line); border-radius:12px; padding:30px; text-align:center;
+    font-family:'JetBrains Mono',monospace; font-size:12.5px; color:#8a8a80; margin-bottom:18px;
+  }
+</style>
+</head>
+<body>
+
+<div class="admin-top">
+  <div class="wrap">
+    <a class="logo" href="index.html">
+      <div class="logo-badge"><span class="logo-m">M</span><span class="logo-spark">✦</span></div>
+      <div class="logo-text">MARADONER · АДМИН</div>
+    </a>
+    <div class="admin-badge">demo@maradoner.kz · без backend</div>
+  </div>
+</div>
+
+<div class="admin-tabs">
+  <button class="admin-tab active" onclick="showPanel('leads')">Заявки на франшизу</button>
+  <button class="admin-tab" onclick="showPanel('candidates')">Соискатели</button>
+  <button class="admin-tab" onclick="showPanel('content')">Контент сайта</button>
+</div>
+
+<div class="admin-panel active" id="panel-leads">
+  <div class="card">
+    <table>
+      <thead><tr><th>Имя</th><th>Телефон</th><th>Формат</th><th>Город</th><th>Статус</th></tr></thead>
+      <tbody>
+        <tr><td>Данияр С.</td><td>+7 701 123 45 67</td><td>Павильон</td><td>Актобе</td><td><span class="badge new">Новая</span></td></tr>
+        <tr><td>Айгуль М.</td><td>+7 707 555 22 11</td><td>Киоск в ТРЦ</td><td>Костанай</td><td><span class="badge progress">В работе</span></td></tr>
+        <tr><td>Ерлан Б.</td><td>+7 705 987 65 43</td><td>Помещение</td><td>Актобе</td><td><span class="badge done">Договор подписан</span></td></tr>
+        <tr><td>Салтанат К.</td><td>+7 702 333 44 55</td><td>Павильон</td><td>Уральск</td><td><span class="badge new">Новая</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="admin-panel" id="panel-candidates">
+  <div class="card">
+    <table>
+      <thead><tr><th>Имя</th><th>Точка</th><th>Должность</th><th>Прогресс курса</th><th>Статус</th></tr></thead>
+      <tbody>
+        <tr><td>Айгерим Т.</td><td>Арбат</td><td>Кассир</td><td>3 / 5 модулей</td><td><span class="badge progress">Обучается</span></td></tr>
+        <tr><td>Нурбол С.</td><td>Жанибек хана</td><td>Повар</td><td>5 / 5 модулей</td><td><span class="badge done">Допущен к смене</span></td></tr>
+        <tr><td>Гаухар Р.</td><td>Арбат</td><td>Повар</td><td>1 / 5 модулей</td><td><span class="badge new">Только начал(а)</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="admin-panel" id="panel-content">
+  <div class="card">
+    <div class="upload-drop">Перетащите видео сюда или нажмите, чтобы загрузить обучающий ролик (демо, без реальной загрузки)</div>
+    <div class="content-field">
+      <label>Заголовок hero-блока «О нас»</label>
+      <input type="text" value="Вкус, за которым возвращаются снова">
+    </div>
+    <div class="content-field">
+      <label>Описание бренда</label>
+      <textarea rows="3">Maradoner — сеть кафе быстрого питания в Актобе: донер, гирос и бургеры с фирменным соусом.</textarea>
+    </div>
+    <div class="content-field">
+      <label>Стоимость франшизы «Павильон» (₸)</label>
+      <input type="text" value="11 500 000">
+    </div>
+    <button class="btn-orange" onclick="saveContent()">Сохранить изменения</button>
+  </div>
+</div>
+
+<div class="toast" id="toast">Изменения сохранены (демо — без backend)</div>
+
+<script>
+  function showPanel(name){
+    document.querySelectorAll('.admin-tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.admin-panel').forEach(p=>p.classList.remove('active'));
+    event.target.classList.add('active');
+    document.getElementById('panel-'+name).classList.add('active');
+  }
+  function saveContent(){
+    const toast = document.getElementById('toast');
+    toast.style.display = 'block';
+    setTimeout(()=>{ toast.style.display='none'; }, 2200);
+  }
+</script>
+
+</body>
+</html>

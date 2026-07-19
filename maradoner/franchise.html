@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MARADONER — Франшиза</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Caveat:wght@700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .fr-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+  @media (max-width:900px){ .fr-grid{grid-template-columns:1fr;} }
+  .ticket{
+    background:var(--blue-night); color:#fff; border-radius:18px; overflow:hidden;
+    border:1px solid var(--line-light); display:flex; flex-direction:column; position:relative;
+  }
+  .ticket.highlight{outline:3px solid var(--orange); outline-offset:-3px;}
+  .ticket-head{padding:26px 26px 20px; border-bottom:2px dashed var(--line-light); position:relative;}
+  .ticket-head::before, .ticket-head::after{ content:""; position:absolute; bottom:-9px; width:18px; height:18px; background:var(--paper); border-radius:50%; }
+  .ticket-head::before{left:-9px;}
+  .ticket-head::after{right:-9px;}
+  .ticket-eyebrow{color:var(--orange); margin-bottom:6px;}
+  .ticket-head h3{font-family:'Manrope',sans-serif; font-weight:800; font-size:22px;}
+  .ticket-price{font-family:'JetBrains Mono',monospace; font-size:26px; font-weight:700; color:#fff; margin-top:10px;}
+  .ticket-price small{font-size:13px; font-weight:500; color:rgba(255,255,255,0.55);}
+  .ticket-body{padding:22px 26px 26px; flex:1; display:flex; flex-direction:column; gap:14px;}
+  .ticket-row{display:flex; justify-content:space-between; font-size:13.5px; border-bottom:1px solid var(--line-light); padding-bottom:10px;}
+  .ticket-row b{font-family:'JetBrains Mono',monospace; color:#fff;}
+  .ticket-row span{color:rgba(255,255,255,0.55);}
+  .ribbon{
+    position:absolute; top:14px; right:-30px; background:#fff; color:var(--blue-night);
+    font-family:'Manrope',sans-serif; font-weight:800; font-size:11px; text-transform:uppercase;
+    padding:5px 34px; transform:rotate(38deg);
+  }
+  .system-wrap{ display:grid; grid-template-columns:0.9fr 1.1fr; gap:50px; align-items:center; }
+  @media (max-width:900px){ .system-wrap{grid-template-columns:1fr;} }
+  .system-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column;}
+  .system-list li{ display:flex; gap:16px; padding:18px 0; border-bottom:1px solid var(--line); }
+  .system-list li:last-child{border-bottom:none;}
+  .sys-mark{ font-family:'JetBrains Mono',monospace; font-weight:700; color:var(--blue); font-size:13px; min-width:26px;}
+  .system-list h4{font-family:'Manrope',sans-serif; font-weight:800; font-size:15.5px; margin:0 0 4px;}
+  .system-list p{margin:0; font-size:14px; color:#5a5a54; line-height:1.5;}
+  .system-visual{ background:var(--blue-night); border-radius:18px; padding:26px; color:#fff; font-family:'JetBrains Mono',monospace; font-size:13px; }
+  .console-line{display:flex; justify-content:space-between; padding:9px 0; border-bottom:1px solid var(--line-light);}
+  .console-line:last-child{border-bottom:none;}
+  .dot{width:8px;height:8px;border-radius:50%; background:var(--orange); display:inline-block; margin-right:8px;}
+  .steps{display:grid; grid-template-columns:repeat(4,1fr); gap:20px;}
+  @media (max-width:900px){ .steps{grid-template-columns:1fr 1fr;} }
+  .step{border-top:3px solid var(--blue); padding-top:16px;}
+  .step-n{font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--orange-deep); font-weight:700;}
+  .step h4{font-family:'Manrope',sans-serif; font-weight:800; font-size:16px; margin:8px 0 6px;}
+  .step p{margin:0; font-size:13.5px; color:#5a5a54; line-height:1.5;}
+  .contact-wrap{
+    background:var(--blue-night); border-radius:22px; padding:48px;
+    display:grid; grid-template-columns:1fr 1fr; gap:40px; color:#fff;
+  }
+  @media (max-width:800px){ .contact-wrap{grid-template-columns:1fr; padding:30px;} }
+  .contact-wrap h2{font-size:clamp(24px,3.2vw,34px); margin-bottom:12px;}
+  .contact-wrap p{color:rgba(255,255,255,0.7); font-size:15px; line-height:1.6;}
+  .contact-info{margin-top:24px; display:flex; flex-direction:column; gap:10px; font-size:14px;}
+  .form-field{margin-bottom:14px;}
+  .form-field label{display:block; font-family:'Manrope',sans-serif; font-size:12px; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:6px; color:rgba(255,255,255,0.65);}
+  .form-field input, .form-field select{
+    width:100%; background:rgba(255,255,255,0.08); border:1px solid var(--line-light); color:#fff;
+    padding:12px 14px; border-radius:9px; font-family:'Inter',sans-serif; font-size:14px;
+  }
+  .form-submit{
+    width:100%; background:var(--orange); color:#fff; border:none;
+    font-family:'Manrope',sans-serif; font-weight:800; font-size:14px;
+    padding:15px; border-radius:9px; margin-top:6px;
+  }
+  .form-note{ font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--orange); margin-top:12px; display:none; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <a class="logo" href="index.html">
+      <div class="logo-badge"><span class="logo-m">M</span><span class="logo-spark">✦</span></div>
+      <div class="logo-text">MARADONER</div>
+    </a>
+    <div class="tabs">
+      <a class="tab-link" href="index.html">О нас</a>
+      <a class="tab-link active" href="franchise.html">Франшиза</a>
+      <a class="tab-link" href="team.html">Хочу в команду</a>
+    </div>
+    <a class="nav-cta" href="tel:+77000000000">+7 (700) 000-00-00</a>
+  </div>
+</div>
+
+<section class="hero" style="padding:60px 0 46px;">
+  <div class="wrap">
+    <div class="eyebrow hero-eyebrow">ТАРИФЫ</div>
+    <h1 class="display">ВЫБЕРИ СВОЙ ФОРМАТ ФРАНШИЗЫ</h1>
+    <p class="lede">Три формата под разный бюджет и локацию — от киоска в ТРЦ до полноценного помещения с посадкой.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="fr-grid">
+      <div class="ticket">
+        <div class="ticket-head">
+          <div class="eyebrow ticket-eyebrow">ФОРМАТ 01</div>
+          <h3>Киоск в ТРЦ</h3>
+          <div class="ticket-price">от 6,9 млн ₸ <small>/ паушальный</small></div>
+        </div>
+        <div class="ticket-body">
+          <div class="ticket-row"><span>Площадь</span><b>от 8 м²</b></div>
+          <div class="ticket-row"><span>Окупаемость</span><b>8–11 мес.</b></div>
+          <div class="ticket-row"><span>Средний доход/год</span><b>18,4 млн ₸</b></div>
+          <div class="ticket-row"><span>Чистая прибыль/год</span><b>5,2 млн ₸</b></div>
+          <button class="btn-orange" onclick="selectFormat('Киоск в ТРЦ')">Оставить заявку</button>
+        </div>
+      </div>
+
+      <div class="ticket highlight">
+        <div class="ribbon">Хит</div>
+        <div class="ticket-head">
+          <div class="eyebrow ticket-eyebrow">ФОРМАТ 02</div>
+          <h3>Павильон</h3>
+          <div class="ticket-price">от 11,5 млн ₸ <small>/ паушальный</small></div>
+        </div>
+        <div class="ticket-body">
+          <div class="ticket-row"><span>Площадь</span><b>от 20 м²</b></div>
+          <div class="ticket-row"><span>Окупаемость</span><b>10–14 мес.</b></div>
+          <div class="ticket-row"><span>Средний доход/год</span><b>27,1 млн ₸</b></div>
+          <div class="ticket-row"><span>Чистая прибыль/год</span><b>8,6 млн ₸</b></div>
+          <button class="btn-orange" onclick="selectFormat('Павильон')">Оставить заявку</button>
+        </div>
+      </div>
+
+      <div class="ticket">
+        <div class="ticket-head">
+          <div class="eyebrow ticket-eyebrow">ФОРМАТ 03</div>
+          <h3>Отдельное помещение</h3>
+          <div class="ticket-price">от 18,9 млн ₸ <small>/ паушальный</small></div>
+        </div>
+        <div class="ticket-body">
+          <div class="ticket-row"><span>Площадь</span><b>от 45 м²</b></div>
+          <div class="ticket-row"><span>Окупаемость</span><b>13–18 мес.</b></div>
+          <div class="ticket-row"><span>Средний доход/год</span><b>41,3 млн ₸</b></div>
+          <div class="ticket-row"><span>Чистая прибыль/год</span><b>12,7 млн ₸</b></div>
+          <button class="btn-orange" onclick="selectFormat('Отдельное помещение')">Оставить заявку</button>
+        </div>
+      </div>
+    </div>
+    <p style="font-size:12px; color:#8a8a80; margin-top:18px; font-family:'JetBrains Mono',monospace;">*Цифры демонстрационные, для примера вёрстки. Финальные показатели — по фактическому бизнес-плану.</p>
+  </div>
+</section>
+
+<section class="section-tight" style="background:#fff;">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">ТЕХНОЛОГИИ</div>
+      <h2 class="display">О НАШЕЙ СИСТЕМЕ</h2>
+      <p>Автоматизация без сложных внедрений — партнёр получает готовый цифровой контур бизнеса в первый день.</p>
+    </div>
+    <div class="system-wrap">
+      <ul class="system-list">
+        <li><div class="sys-mark">01</div><div><h4>Учёт и склад</h4><p>Автоматическая фиксация продаж, списаний и остатков по каждой точке.</p></div></li>
+        <li><div class="sys-mark">02</div><div><h4>Приложение партнёра</h4><p>Выручка, себестоимость и прибыль — в одном экране, без бухгалтера под рукой.</p></div></li>
+        <li><div class="sys-mark">03</div><div><h4>Онлайн-обучение</h4><p>Новый сотрудник проходит курс на сайте ещё до первой смены.</p></div></li>
+        <li><div class="sys-mark">04</div><div><h4>Подбор персонала</h4><p>Заявки, собеседование и допуск к обучению — весь наём в цифровом виде.</p></div></li>
+      </ul>
+      <div class="system-visual">
+        <div class="console-line"><span><span class="dot"></span>Точка «Арбат»</span><span>выручка: 312 400 ₸</span></div>
+        <div class="console-line"><span><span class="dot"></span>Точка «Жанибек хана»</span><span>смена закрыта: 21:04</span></div>
+        <div class="console-line"><span><span class="dot"></span>Стажёр Айгерим</span><span>обучение: модуль 3/5</span></div>
+        <div class="console-line"><span><span class="dot"></span>Склад «Центр»</span><span>остаток: низкий ⚠</span></div>
+        <div class="console-line"><span><span class="dot"></span>Заявка на франшизу</span><span>новая · Актобе</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">ПРОЦЕСС</div>
+      <h2 class="display">НАШЕ СОТРУДНИЧЕСТВО</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="step-n">Шаг 1</div><h4>Заявка и подбор формата</h4><p>Обсуждаем бюджет и локацию, подбираем формат франшизы.</p></div>
+      <div class="step"><div class="step-n">Шаг 2</div><h4>Договор</h4><p>Подписываем договор франшизы, фиксируем условия и сроки.</p></div>
+      <div class="step"><div class="step-n">Шаг 3</div><h4>Запуск точки</h4><p>Ремонт по брендбуку, поставка оборудования, найм команды.</p></div>
+      <div class="step"><div class="step-n">Шаг 4</div><h4>Обучение и старт</h4><p>Команда проходит онлайн-курс, точка выходит на открытие.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap">
+    <div class="contact-wrap">
+      <div>
+        <div class="eyebrow" style="color:var(--orange);">КОНТАКТЫ</div>
+        <h2 class="display">ГОТОВЫ ОТКРЫТЬ СВОЮ ТОЧКУ?</h2>
+        <p>Оставьте заявку — менеджер свяжется в течение рабочего дня и подберёт формат под ваш бюджет и локацию.</p>
+        <div class="contact-info">
+          <div>📞 +7 (700) 000-00-00</div>
+          <div>✉️ franchise@maradoner.kz</div>
+          <div>📍 Актобе, Казахстан</div>
+        </div>
+      </div>
+      <div>
+        <form id="franchise-form" onsubmit="return submitForm(event)">
+          <div class="form-field"><label>Имя</label><input required type="text" placeholder="Как к вам обращаться"></div>
+          <div class="form-field"><label>Телефон</label><input required type="tel" placeholder="+7 (___) ___-__-__"></div>
+          <div class="form-field"><label>Формат франшизы</label>
+            <select id="format-select">
+              <option>Киоск в ТРЦ</option>
+              <option>Павильон</option>
+              <option>Отдельное помещение</option>
+            </select>
+          </div>
+          <button class="form-submit" type="submit">Отправить заявку</button>
+          <div class="form-note" id="form-note">Заявка принята. Это демо-форма без backend — данные никуда не отправлены.</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © MARADONER — демо-макет сайта. Все цифры условны.
+  <div class="foot-tools">
+    <a href="admin.html">Админ-панель (демо)</a>
+    <a href="whatsapp-bot.html">WhatsApp-бот (демо)</a>
+  </div>
+</footer>
+
+<script>
+  function selectFormat(name){
+    document.getElementById('format-select').value = name;
+    document.querySelector('.contact-wrap').scrollIntoView({behavior:'smooth', block:'center'});
+  }
+  function submitForm(e){
+    e.preventDefault();
+    document.getElementById('form-note').style.display = 'block';
+    e.target.reset();
+    return false;
+  }
+</script>
+
+</body>
+</html>

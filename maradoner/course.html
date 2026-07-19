@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MARADONER — Обучение</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Caveat:wght@700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .lms-topbar{ background:var(--blue-night); border-bottom:3px solid var(--orange); padding:14px 0; }
+  .lms-topbar .wrap{ display:flex; align-items:center; justify-content:space-between; }
+  .lms-layout{display:grid; grid-template-columns:280px 1fr; gap:36px; padding:44px 0 90px;}
+  @media (max-width:860px){ .lms-layout{grid-template-columns:1fr;} }
+  .lms-side{ background:#fff; border:1px solid var(--line); border-radius:16px; padding:22px; height:fit-content; }
+  .lms-side h4{font-family:'Manrope',sans-serif; font-weight:800; font-size:12.5px; text-transform:uppercase; letter-spacing:0.04em; color:#8a8a80; margin-bottom:14px;}
+  .progress-outer{background:var(--paper-2); border-radius:20px; height:10px; overflow:hidden; margin-bottom:8px;}
+  .progress-inner{background:var(--orange); height:100%; width:40%; border-radius:20px; transition:width .3s ease;}
+  .progress-label{font-family:'JetBrains Mono',monospace; font-size:12px; color:#5a5a54; margin-bottom:22px;}
+  .module-item{ display:flex; align-items:center; gap:12px; padding:12px 10px; border-radius:9px; font-size:13.5px; font-family:'Manrope',sans-serif; font-weight:700; }
+  .module-item.done{color:#4a4a45;}
+  .module-item.current{background:var(--paper-2); color:var(--ink);}
+  .module-item.locked{color:#b8b3a3;}
+  .m-icon{width:24px;height:24px;border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:12px; flex-shrink:0; font-family:'JetBrains Mono',monospace;}
+  .m-icon.done{background:var(--blue); color:#fff;}
+  .m-icon.current{background:var(--orange); color:#fff;}
+  .m-icon.locked{background:var(--paper-2); color:#b8b3a3;}
+
+  .lms-main{display:flex; flex-direction:column; gap:24px;}
+  .video-card{ background:var(--blue-night); border-radius:18px; overflow:hidden; color:#fff; }
+  .video-frame{
+    aspect-ratio:16/9;
+    background: radial-gradient(ellipse at 75% 20%, rgba(242,98,28,0.25), transparent 50%), linear-gradient(135deg, var(--blue), var(--blue-night));
+    display:flex; align-items:center; justify-content:center; position:relative; cursor:pointer;
+  }
+  .play-btn{ width:64px;height:64px; border-radius:50%; background:rgba(255,255,255,0.12); border:2px solid var(--orange); display:flex; align-items:center; justify-content:center; transition:transform .15s ease;}
+  .video-frame:hover .play-btn{transform:scale(1.06);}
+  .play-btn::after{content:""; border-left:16px solid #fff; border-top:10px solid transparent; border-bottom:10px solid transparent; margin-left:4px;}
+  .play-btn.playing::after{ content:"॥"; border:none; font-size:26px; margin-left:0; color:#fff; }
+  .video-meta{padding:16px 22px; display:flex; flex-direction:column; gap:10px; font-family:'JetBrains Mono',monospace; font-size:12.5px; color:rgba(255,255,255,0.7);}
+  .video-meta-row{display:flex; justify-content:space-between;}
+  .video-progress-outer{background:rgba(255,255,255,0.14); border-radius:20px; height:6px; overflow:hidden;}
+  .video-progress-inner{background:var(--orange); height:100%; width:0%; transition:width .2s linear;}
+
+  .test-card{ background:#fff; border:1px solid var(--line); border-radius:16px; padding:26px; }
+  .test-card.locked{background:var(--paper-2); opacity:0.7;}
+  .test-head{display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap;}
+  .test-head h4{font-family:'Manrope',sans-serif; font-weight:800; font-size:16px; margin:0 0 6px;}
+  .test-head p{margin:0; font-size:13.5px; color:#5a5a54;}
+  .lock-badge{ font-family:'JetBrains Mono',monospace; font-size:11px; background:var(--paper-2); color:#8a8a80; padding:8px 12px; border-radius:8px; white-space:nowrap; }
+
+  .quiz{ margin-top:20px; display:none; }
+  .quiz.open{display:block;}
+  .q-block{ padding:16px 0; border-top:1px solid var(--line); }
+  .q-block p.q-title{ font-family:'Manrope',sans-serif; font-weight:700; font-size:14.5px; margin:0 0 10px; }
+  .q-opt{ display:flex; align-items:center; gap:10px; padding:8px 0; font-size:13.5px; }
+  .q-opt input{accent-color:var(--orange);}
+  .quiz-result{ margin-top:18px; padding:16px; border-radius:10px; font-family:'JetBrains Mono',monospace; font-size:13.5px; display:none; }
+  .quiz-result.pass{background:#e9f4ec; color:#256b3c; display:block;}
+  .quiz-result.fail{background:#fbe9e6; color:#a13b26; display:block;}
+</style>
+</head>
+<body>
+
+<div class="lms-topbar">
+  <div class="wrap">
+    <a class="logo" href="index.html">
+      <div class="logo-badge"><span class="logo-m">M</span><span class="logo-spark">✦</span></div>
+      <div class="logo-text">MARADONER · ОБУЧЕНИЕ</div>
+    </a>
+    <a class="tab-link" href="team.html">← Выйти из курса</a>
+  </div>
+</div>
+
+<div class="wrap lms-layout">
+  <div class="lms-side">
+    <h4>Прогресс курса</h4>
+    <div class="progress-outer"><div class="progress-inner" id="course-progress"></div></div>
+    <div class="progress-label" id="course-progress-label">2 из 5 модулей пройдено</div>
+
+    <h4>Модули</h4>
+    <div class="module-item done"><div class="m-icon done">✓</div>Введение в Maradoner</div>
+    <div class="module-item done"><div class="m-icon done">✓</div>Стандарты приготовления донера</div>
+    <div class="module-item current" id="mod-3"><div class="m-icon current" id="mod-3-icon">▶</div>Работа с кассой и заказами</div>
+    <div class="module-item locked" id="mod-4"><div class="m-icon locked" id="mod-4-icon">🔒</div>Сервис и гости</div>
+    <div class="module-item locked"><div class="m-icon locked">🔒</div>Финальная аттестация</div>
+  </div>
+
+  <div class="lms-main">
+    <div class="video-card">
+      <div class="video-frame" id="video-frame" onclick="toggleVideo()">
+        <div class="play-btn" id="play-btn"></div>
+      </div>
+      <div class="video-meta">
+        <div class="video-meta-row">
+          <span>МОДУЛЬ 3 · «РАБОТА С КАССОЙ И ЗАКАЗАМИ»</span>
+          <span id="video-time">00:00 / 00:40</span>
+        </div>
+        <div class="video-progress-outer"><div class="video-progress-inner" id="video-progress"></div></div>
+      </div>
+    </div>
+
+    <div class="test-card locked" id="test-card">
+      <div class="test-head">
+        <div>
+          <h4>Тест по модулю 3</h4>
+          <p id="test-status-text">Станет доступен после полного просмотра видео-урока</p>
+        </div>
+        <div class="lock-badge" id="test-lock-badge">🔒 Заблокировано</div>
+      </div>
+
+      <div class="quiz" id="quiz">
+        <div class="q-block">
+          <p class="q-title">1. Через сколько секунд после заказа нужно подтвердить приём заявки на кассе?</p>
+          <label class="q-opt"><input type="radio" name="q1" value="0"> Не важно, можно позже</label>
+          <label class="q-opt"><input type="radio" name="q1" value="1"> В течение 30 секунд</label>
+          <label class="q-opt"><input type="radio" name="q1" value="2"> В течение 5 минут</label>
+        </div>
+        <div class="q-block">
+          <p class="q-title">2. Что делать, если гость просит убрать соус из комбо?</p>
+          <label class="q-opt"><input type="radio" name="q2" value="0"> Отказать — комбо не меняется</label>
+          <label class="q-opt"><input type="radio" name="q2" value="1"> Убрать соус и указать это в заказе</label>
+          <label class="q-opt"><input type="radio" name="q2" value="2"> Заменить весь донер на другой</label>
+        </div>
+        <div class="q-block">
+          <p class="q-title">3. Куда вносится информация о закрытии кассовой смены?</p>
+          <label class="q-opt"><input type="radio" name="q3" value="0"> В приложение партнёра / систему учёта</label>
+          <label class="q-opt"><input type="radio" name="q3" value="1"> Никуда, это не обязательно</label>
+          <label class="q-opt"><input type="radio" name="q3" value="2"> В блокнот администратора</label>
+        </div>
+        <button class="btn-dark" style="margin-top:10px;" onclick="submitQuiz()">Проверить ответы</button>
+        <div class="quiz-result" id="quiz-result"></div>
+      </div>
+    </div>
+
+    <div class="test-card">
+      <div class="test-head">
+        <div>
+          <h4>Тест по модулю 2 · пройден</h4>
+          <p>Результат: 9 из 10 · попытка 1</p>
+        </div>
+        <button class="btn-dark">Смотреть результат</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  let watched = false;
+  let playing = false;
+  let seconds = 0;
+  const totalSeconds = 40;
+  let timer = null;
+
+  function toggleVideo(){
+    if(watched) return;
+    playing = !playing;
+    document.getElementById('play-btn').classList.toggle('playing', playing);
+    if(playing){
+      timer = setInterval(()=>{
+        seconds += 1;
+        const pct = Math.min(100, Math.round((seconds/totalSeconds)*100));
+        document.getElementById('video-progress').style.width = pct + '%';
+        const mm = String(Math.floor(seconds/60)).padStart(2,'0');
+        const ss = String(seconds%60).padStart(2,'0');
+        document.getElementById('video-time').textContent = mm+':'+ss+' / 00:40';
+        if(seconds >= totalSeconds){
+          clearInterval(timer);
+          watched = true;
+          playing = false;
+          unlockTest();
+        }
+      }, 150); // ускоренное демо-воспроизведение
+    } else {
+      clearInterval(timer);
+    }
+  }
+
+  function unlockTest(){
+    document.getElementById('play-btn').classList.remove('playing');
+    const card = document.getElementById('test-card');
+    card.classList.remove('locked');
+    document.getElementById('test-status-text').textContent = 'Видео просмотрено — можно проходить тест';
+    document.getElementById('test-lock-badge').textContent = '🔓 Доступно';
+    document.getElementById('quiz').classList.add('open');
+  }
+
+  function submitQuiz(){
+    const answers = {q1:'1', q2:'1', q3:'0'};
+    let score = 0;
+    let total = 0;
+    for(const name in answers){
+      total++;
+      const checked = document.querySelector('input[name="'+name+'"]:checked');
+      if(checked && checked.value === answers[name]) score++;
+    }
+    const result = document.getElementById('quiz-result');
+    const passed = score >= 2;
+    result.className = 'quiz-result ' + (passed ? 'pass' : 'fail');
+    result.textContent = passed
+      ? ('Результат: ' + score + ' из ' + total + ' — тест пройден. Модуль 4 открыт.')
+      : ('Результат: ' + score + ' из ' + total + ' — нужно набрать минимум 2 из 3. Попробуйте ещё раз.');
+    if(passed){
+      document.getElementById('mod-3').className = 'module-item done';
+      document.getElementById('mod-3-icon').className = 'm-icon done';
+      document.getElementById('mod-3-icon').textContent = '✓';
+      document.getElementById('mod-4').className = 'module-item current';
+      document.getElementById('mod-4-icon').className = 'm-icon current';
+      document.getElementById('mod-4-icon').textContent = '▶';
+      document.getElementById('course-progress').style.width = '60%';
+      document.getElementById('course-progress-label').textContent = '3 из 5 модулей пройдено';
+    }
+  }
+</script>
+
+</body>
+</html>
